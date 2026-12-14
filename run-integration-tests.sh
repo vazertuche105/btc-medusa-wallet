@@ -79,7 +79,7 @@ if [ "$SKIP_BUILD" = "1" ]; then
     echo "SKIP_BUILD=1 — skipping cargo builds."
 else
     echo "=== Building JNI cdylib (perseverus-client-native) ==="
-    (cd "$PERSEVERUS_DIR" && cargo build --release -p perseverus-client-native --features jni)
+    (cd "$PERSEVERUS_DIR" && cargo rustc --release -p perseverus-client-native --features jni --crate-type cdylib)
     echo ""
 
     echo "=== Building mock server ==="
@@ -91,7 +91,7 @@ fi
 if [ ! -f "$LIB_PATH" ]; then
     echo "ERROR: JNI library not found at ${LIB_PATH}"
     echo "Run without SKIP_BUILD=1, or build manually:"
-    echo "  cd ${PERSEVERUS_DIR} && cargo build --release -p perseverus-client-native --features jni"
+    echo "  cd ${PERSEVERUS_DIR} && cargo rustc --release -p perseverus-client-native --features jni --crate-type cdylib"
     exit 1
 fi
 
